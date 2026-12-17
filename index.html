@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Living Pixel Portrait</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait made of tiny pixels"></canvas>
+  <canvas id="glow" aria-hidden="true"></canvas>
+  <div id="welcome" hidden>
+    <h1>Living Pixel Portrait</h1>
+    <p>Your photo stays on your device.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden></label>
+  </div>
+  <div id="toast" hidden></div>
+  <nav id="bar">
+    <button data-act="burst">Burst</button>
+    <button data-act="wave">Wave</button>
+    <button data-act="style">Style</button>
+    <button data-act="theme">Theme</button>
+    <button data-act="eyes">Set eyes</button>
+    <button data-act="photo">Photo</button>
+    <button data-act="save">Save</button>
+  </nav>
+  <script src="portrait.js"></script>
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>
