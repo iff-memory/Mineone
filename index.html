@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Living Pixel Portrait</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +16,11 @@
   </div>
   <div id="toast" hidden></div>
   <nav id="bar">
+    <button data-act="replay">Replay</button>
+    <button data-act="sound">Sound</button>
+    <button data-act="save">Save</button>
     <button data-act="full">Full screen</button>
+    <button data-act="more">More</button>
     <button data-act="fit">Fill / Fit</button>
     <button data-act="burst">Burst</button>
     <button data-act="wave">Wave</button>
@@ -23,10 +28,10 @@
     <button data-act="theme">Theme</button>
     <button data-act="eyes">Set eyes</button>
     <button data-act="photo">Photo</button>
-    <button data-act="save">Save</button>
   </nav>
   <script src="portrait.js"></script>
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="animated-ascii.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>
