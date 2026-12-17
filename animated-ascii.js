@@ -132,8 +132,7 @@
     if (hd && energy === 0) {
       ctx.fillStyle = dark ? "#06060a" : "#f3f1ec";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      photo(1);
-      return lens();
+      return photo(1);
     }
     buf.fill(dark ? rgb(6, 6, 10) : rgb(243, 241, 236));
 
@@ -218,27 +217,6 @@
     if (hd && energy < 1) photo(1 - energy);
   }
 
-  // Magic lens: glowing characters under the finger.
-  function lens() {
-    if (!pointer.on || calib) return;
-    const R = 72, cols = grid.cols, rows = grid.length / cols;
-    ctx.save(); ctx.scale(S, S);
-    ctx.beginPath(); ctx.arc(pointer.x, pointer.y, R, 0, 7); ctx.clip();
-    ctx.fillStyle = "#06060ae6"; ctx.fill();
-    ctx.font = `bold ${step * 2.6}px monospace`;
-    const c0 = Math.round((pointer.x - box.x) / step), r0 = Math.round((pointer.y - box.y) / step), n = Math.ceil(R / step);
-    for (let r = Math.max(0, r0 - n); r < Math.min(rows, r0 + n); r += 2) for (let c = Math.max(0, c0 - n); c < Math.min(cols, c0 + n); c += 2) {
-      const p = grid[r * cols + c];
-      if (!p) continue;
-      const k = p.dark;
-      ctx.fillStyle = `rgb(${k & 255},${(k >> 8) & 255},${(k >> 16) & 255})`;
-      ctx.fillText(".:+*%8@"[(p.lum * 6.9) | 0], p.hx, p.hy);
-    }
-    ctx.restore();
-    ctx.strokeStyle = "#e8c77a"; ctx.lineWidth = 2 * S;
-    ctx.beginPath(); ctx.arc(pointer.x * S, pointer.y * S, R * S, 0, 7); ctx.stroke();
-  }
-
   function photo(alpha) {
     ctx.globalAlpha = alpha;
     ctx.imageSmoothingQuality = "high";
@@ -287,36 +265,8 @@
     }
   };
 
-  // A soft music-box melody made in the browser, so no music file is needed.
-  let audio, tune, note = 0;
-  window.startMusic = () => {
-    const A = window.AudioContext || window.webkitAudioContext;
-    if (audio || !A) return;
-    audio = new A();
-    tune = setInterval(() => {
-      const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime;
-      o.frequency.value = [523, 659, 784, 988, 880, 784, 659, 587][note++ % 8];
-      g.gain.setValueAtTime(0.07, at); g.gain.exponentialRampToValueAtTime(0.001, at + 1.4);
-      o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 1.5);
-    }, 520);
-  };
-  const sound = () => {
-    if (!audio) return window.startMusic();
-    clearInterval(tune); audio.close(); audio = null;
-  };
-
-  // Buttons fade out after a few seconds and return on any tap.
-  let hide;
-  const wake = () => {
-    $("bar").classList.remove("away"); clearTimeout(hide);
-    hide = setTimeout(() => { if (!$("bar").classList.contains("all")) $("bar").classList.add("away"); }, 4500);
-  };
-  addEventListener("pointerdown", wake); addEventListener("keydown", wake); wake();
-
   const acts = {
     replay: () => window.replayIntro?.(),
-    sound,
-    more: () => { $("bar").classList.toggle("all"); wake(); },
     burst,
     wave: () => { waveAt = now(); stir(2); },
     fit: () => { fill = !fill; build(true); say(fill ? "Fill screen" : "Whole photo", 1500); },
@@ -336,10 +286,10 @@
 
   const move = (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; };
   const leave = () => { pointer.on = false; };
-  canvas.addEventListener("pointermove", (e) => { move(e); });
+  canvas.addEventListener("pointermove", (e) => { move(e); if (e.buttons) stir(0.6); });
   canvas.addEventListener("pointerdown", (e) => {
     if (calib) return calibTap(e.clientX, e.clientY);
-    toast.hidden = true; move(e);
+    toast.hidden = true; move(e); stir();
     rings.push({ x: e.clientX, y: e.clientY, t: now() });
   });
   canvas.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") leave(); });
